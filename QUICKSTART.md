@@ -1,4 +1,4 @@
-# Lab Console - summary and GitHub quick start
+# Lab Console - summary and GitHub quick start (IBM Db2)
 
 **Lab Console** is a hands-on lab platform for databases. The browser shows the lab text on the left
 and a live terminal inside the database container on the right. Every command in the lab text is a
@@ -17,8 +17,8 @@ directory that uses the stock vendor image (nothing is modified). Open source, A
 ## Get it from GitHub
 
 ```bash
-git clone https://github.com/janmusil/lab-console.git
-cd lab-console
+git clone https://github.com/janmusil/lab-console-db2.git
+cd lab-console-db2
 ```
 
 Update later with `git pull`.
@@ -30,7 +30,7 @@ cd <stack>                         # the directory of the database you want to u
 cp .env.example .env               # Windows PowerShell: Copy-Item .env.example .env
 ```
 
-If the database image requires it, edit `.env` first (for example to accept a vendor licence) - the
+If the database image requires it, edit `.env` first (for example to accept the IBM licence) - the
 required settings are listed in the stack's `NOTES.md`.
 
 ```bash
@@ -57,4 +57,5 @@ podman-compose down -v             # stop and delete all data (start from scratc
 * Everything specific to one database (image, licence, resources, ports, variables, known limits) is in `<stack>/NOTES.md`; the full platform description is in [README.md](README.md).
 * Work through the labs **in order** - later labs use what earlier ones created.
 * Add your own labs: put a folder with a `lab-data.json` into the stack's `labs/` directory and reload the page.
-* This is a **training environment**: the terminal has no login. Do not expose port 8888 to an untrusted network.
+* This is a **training environment**: the terminal has no login. Do not expose port 8888 to an untrusted network ([SECURITY.md](SECURITY.md), [DISCLAIMER.md](DISCLAIMER.md)).
+* The IBM images require you to accept the IBM licence (`DB_LICENSE=accept` in `.env`); see [NOTICE](NOTICE).

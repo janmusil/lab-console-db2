@@ -1,4 +1,4 @@
-Lab Console
+Lab Console - IBM Db2 stack (db2/)
 Copyright 2026 Jan Musil
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
@@ -9,13 +9,13 @@ their own licences and terms:
 
   - nginx                (BSD-2-Clause)             container image docker.io/library/nginx
   - ttyd                 (MIT)                      binary downloaded from github.com/tsl0922/ttyd
-  - PostgreSQL           (PostgreSQL License)       container image docker.io/library/postgres
-  - IBM Informix Developer Edition   (IBM licence)  container image icr.io/informix/informix-developer-database
   - IBM Db2 Community Edition        (IBM licence)  container image icr.io/db2_community/db2
 
-The IBM images require explicit acceptance of the IBM licence (DB_LICENSE=accept).
+The IBM image requires explicit acceptance of the IBM licence (DB_LICENSE=accept).
+You accept it yourself, with the image; this repository neither grants nor
+redistributes it.
 
-IBM, Informix and Db2 are trademarks of International Business Machines
-Corporation. PostgreSQL is a trademark of the PostgreSQL Community
-Association of Canada. All other names are trademarks of their owners. This
-project is independent and is not affiliated with or endorsed by them.
+IBM and Db2 are trademarks of International Business Machines
+Corporation, registered in many jurisdictions worldwide. All other names are
+trademarks of their owners. This project is independent and is not affiliated
+with, sponsored by or endorsed by them.

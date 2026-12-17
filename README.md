@@ -1,8 +1,8 @@
-# Lab Console
+# Lab Console - IBM Db2 stack
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-An interactive **hands-on lab platform for databases**: the browser shows the lab text on the left and a **live terminal inside the database container** on the right, and every command in the lab text is a button that types and runs it in that terminal, so the learner reads, clicks and sees the real output of the real database. To try it, get the source with `git clone https://github.com/janmusil/lab-console.git` (update later with `git pull`), change into a stack directory (`cd lab-console/<stack>`), copy the sample configuration with `cp .env.example .env` (check the stack's `NOTES.md` for any required settings such as licence acceptance), build the console image (on Linux/macOS: `podman-compose build web-app`; on Windows: `.\build-multiarch.ps1`, see [section 10.1](#101-windows)), start it with `podman-compose up -d`, and open **http://localhost:8888**; the prerequisites are listed in [section 3.1](#31-prerequisites).
+An interactive **hands-on lab platform for databases**: the browser shows the lab text on the left and a **live terminal inside the database container** on the right, and every command in the lab text is a button that types and runs it in that terminal, so the learner reads, clicks and sees the real output of the real database. To try it, get the source with `git clone https://github.com/janmusil/lab-console-db2.git` (update later with `git pull`), change into a stack directory (`cd lab-console-db2/<stack>`), copy the sample configuration with `cp .env.example .env` (check the stack's `NOTES.md` for any required settings such as licence acceptance), build the console image (on Linux/macOS: `podman-compose build web-app`; on Windows: `.\build-multiarch.ps1`, see [section 10.1](#101-windows)), start it with `podman-compose up -d`, and open **http://localhost:8888**; the prerequisites are listed in [section 3.1](#31-prerequisites).
 
 * **One common console** (`web-app/`) - plain static HTML/JS behind nginx, with no database-specific code.
 * **One directory per database stack** (`<stack>/`) - the stock database image, a small wrapper that adds the web terminal, a compose file, and the lab sets.
@@ -13,18 +13,16 @@ A **stack** is the directory of one database: its image, compose file, wrapper a
 stack directory has a `NOTES.md` with everything that is specific to that database: image,
 licence, environment variables, wrapper script, port mappings, resource needs, lab dependencies and
 known limits. This file describes only the platform and how to use it. The table below shows
-**sample stack directories** (any directory next to `web-app/` with a `NOTES.md` is a stack):
+the **stack directory** (any directory next to `web-app/` with a `NOTES.md` is a stack):
 
-| Sample stack directory | Notes & details |
+| Stack directory | Notes & details |
 |---|---|
-| [`informix/`](informix/) | [informix/NOTES.md](informix/NOTES.md) |
-| [`postgresql/`](postgresql/) | [postgresql/NOTES.md](postgresql/NOTES.md) |
 | [`db2/`](db2/) | [db2/NOTES.md](db2/NOTES.md) |
 
 > **Disclaimer:** The information presented in this repository is intended for technical education and
 > demonstration purposes only and reflects the author's understanding and experience. Lab Console is an
 > independent, illustrative training environment built around unmodified vendor container images of the
-> database products it uses (such as IBM Informix and IBM Db2). It should not be interpreted as an
+> database products it uses (IBM Db2). It should not be interpreted as an
 > officially supported product or feature of IBM or of any other database vendor, nor as a roadmap
 > commitment or announcement of future functionality. Any examples, command outputs, performance
 > observations, or lab results are specific to the environment and product versions in which they were
@@ -99,7 +97,7 @@ flowchart LR
 <details><summary>Text version of the tree</summary>
 
 ```
-lab-console/
+lab-console-db2/
 ├── web-app/                       # COMMON console (no database knowledge)
 │   ├── Dockerfile                 #   nginx:alpine + static files
 │   ├── templates/default.conf.template   # nginx config: /labs listing, /terminal proxy, second web UI proxy
@@ -367,8 +365,8 @@ A lab set is a folder `labs/<name>/` with two files.
           "explanation": "HTML: <code>, <strong>, <em> ...",
           "targetTerminal": 2, // optional (split labs): 1 (default) or 2
           "commands": [
-            "ps -ef | head", // each string is one clickable chip
-            "echo done"
+            "ps -ef | head", // a string = one clickable chip
+            { "cmd": "echo done", "comment": "HTML: what the command does, option by option" } // chip with a comment shown above it
           ]
         }
       ]
@@ -380,7 +378,7 @@ A lab set is a folder `labs/<name>/` with two files.
 | Field | Notes |
 |---|---|
 | `explanation`, `description`, `details` | Inserted as **HTML**. Use `<code>`, `<strong>`, `<em>`, `<ul>`, `<li>`, `<br>`. Escape `<` as `&lt;`. |
-| `commands[]` | Sent to the terminal as typed text plus Enter. Everything the shell accepts works: pipes, `;`, `&&`, background `&`, `$(...)`. Quotes must be valid JSON (`\"`). |
+| `commands[]` | Each item is a string or an object `{ "cmd": "...", "comment": "HTML" }`. The `comment` is shown above the chip (what the command does, what its options mean) and is **never** sent to the terminal. `cmd` is sent to the terminal as typed text plus Enter. Everything the shell accepts works: pipes, `;`, `&&`, background `&`, `$(...)`. Quotes must be valid JSON (`\"`). |
 | `env` | Sent as `clear && <env>` when the lab is opened. Use it to set up the shell for that lab. |
 | `splitTerminal` | The lab shows two terminals; `targetTerminal` of each step chooses where its commands run. |
 | `webPane` | `port` is the **host** port of the proxy (normally `8889`). Overrides `splitTerminal` for the second pane. |
@@ -593,9 +591,11 @@ scripts, the lab sets (`*/labs/`), the documentation and the scripts. You may us
 redistribute it, also commercially, under the terms of that license.
 
 **Not covered:** third-party databases and container images. Stacks pull stock vendor images and download the `ttyd`
-binary (MIT) at run time. They remain under their own licenses; proprietary images may require you to accept
-vendor license terms (see stack's `NOTES.md`). Database product names are trademarks of their owners; this project is
-independent of them.
+binary (MIT) at run time. They remain under their own licenses; the IBM images require you to accept the
+IBM licence terms (`DB_LICENSE=accept`, see the stack's `NOTES.md`). IBM and Db2 are trademarks of
+International Business Machines Corporation, registered in many jurisdictions worldwide; this project is
+independent of IBM. See [NOTICE](NOTICE), [DISCLAIMER.md](DISCLAIMER.md), [SECURITY.md](SECURITY.md) and
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 Contributions are welcome - for example new lab sets, corrections of command output for another
 database version, or a new database stack ([section 8](#8-adding-a-new-database-stack)). Open an issue

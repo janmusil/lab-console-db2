@@ -106,7 +106,7 @@ No lab scripts are installed. Labs use only what ships with Db2: `db2`, `db2pd`,
 
 ## Lab set `db2-for-newbies`
 
-18 labs (0-17), 143 steps, 525 commands. Administration-focused, SQL kept to a minimum. Every command
+18 labs (0-17), 143 steps, 619 commands (one command per chip, each with its own explanatory comment). Administration-focused, SQL kept to a minimum. Every command
 of labs 14-17 was executed against the stock Community Edition image.
 
 | Lab | Topic |
