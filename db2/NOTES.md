@@ -1,6 +1,6 @@
 # IBM Db2 stack - notes
 
-Platform description and user guide: [../README.md](../README.md). This file covers only what is
+Platform description and user guide: [../README-IBM.md](../README-IBM.md). This file covers only what is
 specific to Db2.
 
 ## Contents
@@ -18,7 +18,7 @@ specific to Db2.
 
 ## Prerequisites
 
-The common prerequisites (podman, compose tool, internet access on the first start, free ports, browser) are listed in [README section 3.1](../README.md#31-prerequisites). In addition for Db2:
+The common prerequisites (podman, compose tool, internet access on the first start, free ports, browser) are listed in [README section 3.1](../README-IBM.md#31-prerequisites). In addition for Db2:
 
 * **Licence:** accept it with `DB_LICENSE=accept` in `.env` (next section).
 * **Privileged container:** podman must run rootful (`podman machine init --rootful` on macOS/Windows).
